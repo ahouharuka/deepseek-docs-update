@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepSeek 文档更新追踪"
+  short_description: "同步并完整比较 DeepSeek API 文档变化"
+  default_prompt: "Use $deepseek-docs-update to sync the DeepSeek API docs and report every change since the previous snapshot."
