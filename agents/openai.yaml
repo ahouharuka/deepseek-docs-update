@@ -1,4 +1,4 @@
 interface:
-  display_name: "DeepSeek ÎÄµµ¸üĞÂ×·×Ù"
-  short_description: "Í¬²½²¢ÍêÕû±È½Ï DeepSeek API ÎÄµµ±ä»¯"
-  default_prompt: "Use $deepseek-docs-update to sync the DeepSeek API docs and report every change since the previous snapshot."
+  display_name: "DeepSeek æ–‡æ¡£æ›´æ–°è¿½è¸ª"
+  short_description: "åŒæ­¥å¹¶æ¯”è¾ƒ API ä¸ Harness å¼€å‘æ–‡æ¡£å˜åŒ–"
+  default_prompt: "Use $deepseek-docs-update to sync the DeepSeek API and Harness developer docs and exhaustively report every change since their previous snapshots."

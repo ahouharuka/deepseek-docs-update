@@ -1,11 +1,12 @@
 # Archive and report semantics
 
-- `latest-report.md`: machine-generated exhaustive inventory and unified diff links.
-- `latest-manifest.json`: paths, URLs, counts, failures, status, and baseline promotion decision.
-- `snapshots/<timestamp>/pages/*.md`: normalized page text with source URL.
-- `snapshots/<timestamp>/raw/*.html`: raw evidence.
-- `snapshots/<timestamp>/diffs/*.diff`: full unified diffs.
-- `state.json`: trusted previous snapshot pointer.
+- `latest-report.md`: aggregate inventory for all selected documentation sources and unified diff links.
+- `latest-manifest.json`: aggregate status with an entry per selected source.
+- `<source>/latest-manifest.json`: status and comparison details for `api` or `harness`.
+- `<source>/snapshots/<timestamp>/pages/*.md`: normalized page text with source URL and documentation-set label.
+- `<source>/snapshots/<timestamp>/raw/*.html`: raw evidence.
+- `<source>/snapshots/<timestamp>/diffs/*.diff`: full unified diffs.
+- `<source>/state.json`: that source's trusted previous snapshot pointer.
 
 Statuses:
 
@@ -13,5 +14,6 @@ Statuses:
 - `compared`: safe comparison completed and the new snapshot became the baseline.
 - `unsafe`: failures or suspicious coverage loss; evidence is stored, but the trusted baseline is unchanged.
 
-The crawler flags a run unsafe if any requested page fails, if no pages are captured, or if page count falls below 95% of the trusted baseline. A page absent during an unsafe run is not a confirmed deletion.
+Safety is evaluated separately for API and Harness. A source is unsafe if any requested page fails, no pages are captured, or its page count falls below 95% of its trusted baseline. A page absent during an unsafe source run is not a confirmed deletion. A safe source may advance even when the other source is unsafe.
 
+Newly discovered internal links returning HTTP 404 are stored as `broken_links` warnings because the Harness site may publish navigation before content. Every URL in the previous trusted snapshot is always requested again; if such a prior URL returns 404, it appears under `removed` and is treated as a confirmed deletion. Other HTTP errors, timeouts, and network failures remain unsafe.
