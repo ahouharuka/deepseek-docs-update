@@ -8,14 +8,14 @@ description: Synchronize the official DeepSeek API and DeepSeek Harness develope
 Run the bundled deterministic crawler before interpreting changes:
 
 ```powershell
-python scripts/update_deepseek_docs.py --output <local-directory> --source all
+python scripts/update_deepseek_docs.py --source all
 ```
 
-Use `<current-workspace>/deepseek-docs` when the user does not specify a destination. Treat `https://api-docs.deepseek.com/` as authoritative for the API and `https://deepseek-harness.github.io/deepseek-harness/en/` as authoritative for Harness developer documentation. The latter is linked from DeepSeek's official Harness page and sourced from the official `deepseek-ai/deepseek-harness` repository. Internet access is required. Default to both sources; use `--source api` or `--source harness` only when the user explicitly narrows scope.
+By default, store the archive globally at `<CODEX_HOME>/data/deepseek-docs`, or `~/.codex/data/deepseek-docs` when `CODEX_HOME` is unset, so every project shares the same trusted history. Pass `--output <directory>` only when the user explicitly requests another destination. Treat `https://api-docs.deepseek.com/` as authoritative for the API and `https://deepseek-harness.github.io/deepseek-harness/en/` as authoritative for Harness developer documentation. The latter is linked from DeepSeek's official Harness page and sourced from the official `deepseek-ai/deepseek-harness` repository. Internet access is required. Default to both sources; use `--source api` or `--source harness` only when the user explicitly narrows scope.
 
 ## Workflow
 
-1. Run the updater. Never overwrite or delete older snapshots.
+1. Run the updater. It sends HTTP validators from the trusted snapshot when available, compares returned official content in memory, and only persists added or changed page bodies/raw evidence. HTTP `304` pages and content-identical pages reuse content-addressed objects. The first run after upgrading an older archive may migrate its trusted pages into the object store once. Never overwrite or delete older snapshots or objects.
 2. Read aggregate `latest-report.md` and `latest-manifest.json`, then each source manifest and the current/previous snapshot files named there.
 3. If the run is `baseline`, explain that the local archive was initialized and no historical comparison exists yet.
 4. Treat API and Harness safety independently. If a source is `unsafe`, report its failures and coverage gaps first. Do not describe its missing pages as deletions or advance that source's trusted baseline.
